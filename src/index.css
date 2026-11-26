@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+/* Dark mode via classe .dark no <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-brand: #1D4ED8;
+  --color-ink: #202936;
+  --color-muted: #697180;
+  --color-line: #E8EBEF;
+  --color-danger: #ef4444;
+  --color-warn: #b45309;
+  --color-ok: #15803d;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --bg: var(--color-bg);
+  --card: var(--color-surface);
+  --border: var(--color-line);
+  --text: var(--color-ink);
+  --muted: var(--color-muted);
+  --blue: var(--color-brand);
+}
+
+.dark {
+  --color-bg: #0B0F19;
+  --color-surface: #111827;
+  --color-brand: #3B82F6;
+  --color-ink: #F1F5F9;
+  --color-muted: #BAC4D3;
+  --color-line: #283243;
+  --color-warn: #f59e0b;
+  --color-ok: #22c55e;
+}
+
+html {
+  font-size: var(--wf-font-scale, 100%);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Áreas de toque mínimas de 48px (requisito de acessibilidade) */
+.tap {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+input[type='range'] {
+  accent-color: var(--color-brand);
+  height: 48px;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.compass-spin {
+  animation: spin-slow 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .compass-spin {
+    animation: none;
+  }
+}
